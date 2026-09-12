@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# MATLAB autosave / temporary files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB generated folders
+slprj/
+codegen/
+*.mex*
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Temporary exports
+*.tmp
+*.log
