@@ -1,5 +1,10 @@
 # MATLAB 数字信号处理实验
 
+[![类型](https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-%E8%AF%BE%E7%A8%8B%E4%BD%9C%E4%B8%9A-2563eb?style=for-the-badge)](#)
+[![技术](https://img.shields.io/badge/%E6%8A%80%E6%9C%AF-MATLAB-7c3aed?style=for-the-badge)](#)
+[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-16a34a?style=for-the-badge)](LICENSE)
+
+
 [English](README.md)
 
 这是一个经过重新整理和修正的 MATLAB 数字信号处理项目，涵盖 **FFT 频谱分析、采样与混叠、补零、频谱泄漏、窗函数、高斯白噪声、FIR/IIR 滤波，以及生命体征仿真信号处理**。
