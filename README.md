@@ -1,5 +1,10 @@
 # Digital Signal Processing in MATLAB
 
+[![Type](https://img.shields.io/badge/Type-Coursework-2563eb?style=for-the-badge)](#)
+[![Tech](https://img.shields.io/badge/Tech-MATLAB-7c3aed?style=for-the-badge)](#)
+[![License](https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge)](LICENSE)
+
+
 [简体中文](README.zh-CN.md)
 
 A cleaned and modernized collection of MATLAB experiments covering **FFT-based spectral analysis, sampling and aliasing, zero-padding, spectral leakage, window functions, Gaussian noise, FIR/IIR filtering, and synthetic vital-sign processing**.
