@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/License-MIT-16a34a?style=for-the-badge)](LICENSE)
 
 
-[简体中文](README.zh-CN.md)
+**English** · [中文](README.zh-CN.md)
 
 A cleaned and modernized collection of MATLAB experiments covering **FFT-based spectral analysis, sampling and aliasing, zero-padding, spectral leakage, window functions, Gaussian noise, FIR/IIR filtering, and synthetic vital-sign processing**.
 
