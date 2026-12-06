@@ -14,8 +14,9 @@ tiledlayout(2, 2);
 
 for i = 1:numel(orders)
     order = orders(i);
-    [b, a] = butter(order, cutoffHz/(fs/2), 'low');
-    y = filtfilt(b, a, x);
+    [z, p, k] = butter(order, cutoffHz/(fs/2), 'low');
+    [sos, g] = zp2sos(z, p, k);
+    y = filtfilt(sos, g, x);
 
     [f, amplitude] = single_sided_spectrum(y, fs);
     nexttile;

@@ -13,13 +13,18 @@ respirationCutoff = 0.5;
 heartbeatCutoff = 1.0;
 heartbeatBand = [1.0 1.5];
 
-[bLow, aLow] = butter(filterOrder, respirationCutoff/(fs/2), 'low');
-[bHigh, aHigh] = butter(filterOrder, heartbeatCutoff/(fs/2), 'high');
-[bBand, aBand] = butter(filterOrder, heartbeatBand/(fs/2), 'bandpass');
+[zLow, pLow, kLow] = butter(filterOrder, respirationCutoff/(fs/2), 'low');
+[sosLow, gLow] = zp2sos(zLow, pLow, kLow);
 
-respiration = filtfilt(bLow, aLow, x);
-highpassed = filtfilt(bHigh, aHigh, x);
-heartbeat = filtfilt(bBand, aBand, x);
+[zHigh, pHigh, kHigh] = butter(filterOrder, heartbeatCutoff/(fs/2), 'high');
+[sosHigh, gHigh] = zp2sos(zHigh, pHigh, kHigh);
+
+[zBand, pBand, kBand] = butter(filterOrder, heartbeatBand/(fs/2), 'bandpass');
+[sosBand, gBand] = zp2sos(zBand, pBand, kBand);
+
+respiration = filtfilt(sosLow, gLow, x);
+highpassed = filtfilt(sosHigh, gHigh, x);
+heartbeat = filtfilt(sosBand, gBand, x);
 
 [fRaw, aRaw] = single_sided_spectrum(x, fs);
 [fResp, aResp] = single_sided_spectrum(respiration, fs);
