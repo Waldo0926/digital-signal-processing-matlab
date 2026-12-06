@@ -10,9 +10,10 @@ fs = 100;
 [t, x] = generate_vital_sign_signal(fs, 60, 2, 42);
 heartbeatBand = [1.0 1.5];
 
-% IIR design
-[iirB, iirA] = butter(4, heartbeatBand/(fs/2), 'bandpass');
-yIir = filtfilt(iirB, iirA, x);
+% IIR design (zero-pole-gain to second-order sections for numerical stability)
+[iirZ, iirP, iirK] = butter(4, heartbeatBand/(fs/2), 'bandpass');
+[iirSos, iirG] = zp2sos(iirZ, iirP, iirK);
+yIir = filtfilt(iirSos, iirG, x);
 
 % FIR design
 firOrder = 600;
@@ -44,5 +45,5 @@ nexttile;
 plot(t, yFir); xlim([0 15]); grid on;
 title('FIR heartbeat estimate'); xlabel('Time (s)'); ylabel('Amplitude');
 
-fprintf('IIR coefficient count: %d numerator + %d denominator\n', numel(iirB), numel(iirA));
+fprintf('IIR structure: %d second-order sections (%d SOS coefficients + 1 gain)\n', size(iirSos, 1), numel(iirSos));
 fprintf('FIR coefficient count: %d\n', numel(firB));

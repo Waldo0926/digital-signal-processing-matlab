@@ -119,3 +119,7 @@ The original course also covered convolution, Z-transforms, LTI systems, causali
 ## Notes on provenance
 
 This is a **reconstructed portfolio version** of earlier undergraduate laboratory work. The purpose is to demonstrate DSP concepts and improved implementation practice, not to present the original submitted reports as new work.
+
+## License
+
+MIT License. See [`LICENSE`](LICENSE).
